@@ -7,6 +7,10 @@ courts = {
 }
 
 show_available_courts(courts)
-book_court(courts, 3)
-book_court(courts, 2)
-book_court(courts, 99)
+
+try:
+    book_court(courts, "3")
+except ValueError as error:
+    print(error)
+
+show_available_courts(courts)

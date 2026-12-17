@@ -15,3 +15,12 @@ def book_court(courts, court_id):
 
     courts[court_id] = "booked"
     print(f"Court {court_id} successfully booked")
+
+def cancel_booking(courts, court_id):
+    if court_id not in courts:
+        raise ValueError("Court does not exist")
+
+    if courts[court_id] == "available":
+        raise ValueError("Court is not booked")
+
+    courts[court_id] = "available"
